@@ -1,0 +1,51 @@
+---
+// 390: fixed bottom bar after the hero leaves the screen (R-102). Without scripting it is simply always there.
+import Icon from "./Icon.astro";
+import { contacts } from "../data/clinic";
+---
+<div class="callbar" data-callbar data-rec="R-102">
+  <a class="btn btn--call callbar__btn" href={contacts.phoneMain.href}>
+    <Icon name="phone" size={18} /><span>Подзвонити</span>
+  </a>
+  <a class="btn btn--outline callbar__btn" href={contacts.mailto}>
+    <Icon name="mail" size={18} /><span>Написати</span>
+  </a>
+</div>
+
+<div class="cookie" data-cookie hidden data-rec="R-102" role="region" aria-label="Повідомлення про cookie">
+  <p class="cookie__text">Сайт може використовувати файли cookie.</p>
+  <button class="btn btn--outline cookie__ok" type="button" data-cookie-ok>Зрозуміло</button>
+</div>
+
+<style>
+  .callbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2);
+    padding: var(--s-2) var(--gutter) calc(var(--s-2) + env(safe-area-inset-bottom, 0px));
+    background: var(--color-bg); border-top: 1px solid var(--color-rule);
+    transition: transform 260ms var(--ease-out);
+  }
+  .callbar__btn { min-height: 48px; padding-inline: var(--s-3); }
+  :global(.js) .callbar:not(.is-shown) { transform: translateY(110%); }
+  @media (min-width: 900px) { .callbar { display: none; } }
+
+  .cookie {
+    position: fixed; z-index: 45;
+    left: var(--s-2); right: var(--s-2); bottom: var(--s-2);
+    display: flex; align-items: center; gap: var(--s-3);
+    padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4);
+    background: var(--color-inverse-bg); color: var(--color-inverse-text);
+    border-radius: var(--radius);
+    font-size: 0.875rem; line-height: 1.35;
+    transition: transform 260ms var(--ease-out);
+  }
+  .cookie[hidden] { display: none; }
+  .cookie.is-raised { transform: translateY(calc(-1 * (var(--bar-h) + env(safe-area-inset-bottom, 0px)))); }
+  .cookie__ok { min-height: var(--tap); flex: none; color: var(--color-inverse-text); padding-inline: var(--s-4); }
+  .cookie__ok:focus-visible { outline-color: var(--color-focus-inverse); }
+  @media (hover: hover) { .cookie__ok:hover { background: var(--color-inverse-text); color: var(--color-inverse-bg); border-color: var(--color-inverse-text); } }
+  @media (min-width: 900px) {
+    .cookie { right: auto; left: var(--s-5); bottom: var(--s-5); width: 360px; padding: var(--s-3) var(--s-3) var(--s-3) var(--s-4); justify-content: space-between; }
+    .cookie.is-raised { transform: none; }
+  }
+</style>

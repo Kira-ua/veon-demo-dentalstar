@@ -1,0 +1,140 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { directions, doctorById, contacts } from "../data/clinic";
+---
+<Section id="poslugy" rec="R-104" class="poslugy" label="Послуги">
+  <div class="container">
+    <div class="poslugy__head">
+      <h2>Що лікуємо і хто саме</h2>
+      <p class="poslugy__sub">Вісім напрямів. Біля кожного — конкретні послуги і лікар, до якого можна записатися.</p>
+    </div>
+
+    <div class="svc" data-svc>
+      {directions.map((d, i) => (
+        <div class="svc__item">
+          <h3 class="svc__head">
+            <button class="svc__tab" type="button" id={`svc-btn-${d.id}`} aria-controls={`svc-${d.id}`} aria-expanded={i === 0 ? "true" : "false"}>
+              <span>{d.name}</span>
+              <svg class="svc__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 10h12" /><path class="svc__icon-v" d="M10 4v12" /></svg>
+            </button>
+          </h3>
+          <div class:list={["svc__panel", { "is-open": i === 0 }]} id={`svc-${d.id}`} role="region" aria-labelledby={`svc-btn-${d.id}`}>
+            <ul class="svc__list">
+              {d.services.map((s) => <li>{s}</li>)}
+            </ul>
+            <div class="svc__who">
+              {d.doctors.length > 0 ? (
+                <>
+                  <p class="svc__label">Хто лікує</p>
+                  <ul class="svc__docs">
+                    {d.doctors.map((id) => {
+                      const doc = doctorById(id);
+                      return (
+                        <li class="svc__doc">
+                          <Picture src={doc.photo} formats={["avif", "webp"]} widths={[64, 128]} sizes="64px" alt="" loading="lazy" decoding="async" class="svc__face" />
+                          <span><span class="svc__doc-name">{doc.name}</span><span class="svc__doc-role">{doc.role}</span></span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </>
+              ) : (
+                <p class="svc__label">Запис і консультація — за телефоном.</p>
+              )}
+            </div>
+            <div class="svc__actions">
+              <a class="btn btn--call" href={contacts.phoneMain.href}>
+                <Icon name="phone" size={18} />
+                <span>Записатися<span class="visually-hidden">: {d.name}, телефон {contacts.phoneMain.full}</span></span>
+              </a>
+              <FutureLink note="Розділ у розробці" class="svc__more">Детальніше про напрям</FutureLink>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</Section>
+
+<style>
+  .poslugy { padding-bottom: var(--section-gap); }
+  .poslugy__head { display: grid; gap: var(--s-3); margin-bottom: var(--s-6); }
+  .poslugy__sub { color: var(--color-muted); font-size: var(--fs-lead); max-width: 30em; }
+
+  .svc { border-top: 1px solid var(--color-text); }
+  .svc__item { border-bottom: 1px solid var(--color-rule); }
+  .svc__head { font-size: inherit; letter-spacing: 0; }
+  .svc__tab {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+    width: 100%; min-height: 60px; padding: var(--s-3) 0;
+    border: 0; background: none; cursor: pointer; text-align: left;
+    font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-h3); line-height: var(--lh-head);
+    color: var(--color-text);
+  }
+  .svc__icon { flex: none; color: var(--color-muted); transition: transform var(--dur-mid) var(--ease-out); }
+  .svc__icon-v { transform-box: fill-box; transform-origin: 50% 50%; transition: transform var(--dur-mid) var(--ease-out); }
+  .svc__tab[aria-expanded="true"] .svc__icon { color: var(--color-text); }
+  .svc__tab[aria-expanded="true"] .svc__icon-v { transform: scaleY(0); }
+  @media (hover: hover) { .svc__tab:hover .svc__icon { color: var(--color-text); } }
+
+  .svc__panel { display: grid; gap: var(--s-5); padding: var(--s-2) 0 var(--s-6); }
+  :global(.js) .svc__panel:not(.is-open) { display: none; }
+  .svc__list { display: grid; gap: var(--s-2); font-size: var(--fs-lead); line-height: 1.45; }
+  .svc__list li { padding-left: var(--s-5); position: relative; }
+  .svc__list li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: var(--s-3); height: 1px; background: var(--color-muted); }
+  .svc__label { font-size: var(--fs-small); color: var(--color-muted); }
+  .svc__docs { display: grid; gap: var(--s-3); margin-top: var(--s-2); }
+  .svc__doc { display: flex; align-items: center; gap: var(--s-3); }
+  .svc__doc :global(.svc__face) { width: 56px; height: 56px; object-fit: cover; object-position: 50% 18%; border-radius: var(--radius-img); background: var(--color-surface); flex: none; }
+  .svc__doc-name { display: block; font-weight: var(--fw-strong); }
+  .svc__doc-role { display: block; font-size: var(--fs-small); color: var(--color-muted); }
+  .svc__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
+  .svc__actions .btn { flex: 1 1 100%; }
+  .svc__more { font-size: var(--fs-small); }
+
+  /* Motion 3: panel change, content fades in without a layout jump. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .svc__panel.is-open { animation: svc-in 260ms var(--ease-out) both; }
+    :global(.js) .svc__panel.is-open .svc__doc { animation: svc-doc 260ms var(--ease-out) both; }
+  }
+  @keyframes svc-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes svc-doc { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: none; } }
+
+  @media (min-width: 640px) { .svc__actions .btn { flex: 0 0 auto; } }
+
+  @media (min-width: 900px) {
+    .poslugy__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: end; }
+    .poslugy__head h2 { grid-column: 1 / span 6; text-wrap: balance; }
+    .poslugy__sub { grid-column: 7 / span 5; }
+
+    /* With scripting: directions on the left (4 cols), one panel on the right (7 cols). */
+    :global(.js) .svc {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap);
+      grid-template-rows: repeat(8, auto) 1fr;
+      border-top: 0;
+    }
+    :global(.js) .svc__item { display: contents; }
+    :global(.js) .svc__head { grid-column: 1 / span 4; border-bottom: 1px solid var(--color-rule); }
+    :global(.js) .svc__item:first-child .svc__head { border-top: 1px solid var(--color-text); }
+    :global(.js) .svc__tab { font-size: 1.375rem; min-height: 52px; position: relative; }
+    :global(.js) .svc__icon { display: none; }
+    :global(.js) .svc__tab::after {
+      content: ""; position: absolute; left: 0; bottom: -1px; width: 100%; height: 2px;
+      background: var(--color-text); transform: scaleX(0); transform-origin: left;
+      transition: transform var(--dur-mid) var(--ease-out);
+    }
+    :global(.js) .svc__tab[aria-expanded="true"]::after { transform: scaleX(1); }
+    :global(.js) .svc__panel {
+      grid-column: 6 / span 7; grid-row: 1 / -1; align-self: start;
+      grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: var(--s-6);
+      padding: var(--s-5) var(--s-6) var(--s-6);
+      background: var(--color-surface); border-radius: var(--radius-img);
+    }
+    :global(.js) .svc__list { grid-column: 1 / span 4; }
+    :global(.js) .svc__who { grid-column: 5 / span 3; }
+    :global(.js) .svc__actions { grid-column: 1 / -1; padding-top: var(--s-5); border-top: 1px solid var(--color-rule); }
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { directions, contacts, socials } from "../data/clinic";
+const note = "Розділ у розробці";
+---
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="site-footer__row site-footer__row--top">
+      <a class="site-footer__logo" href="#top" aria-label="Dental Star, на початок сторінки"><Logo /></a>
+      <nav aria-label="Напрями">
+        <ul class="site-footer__dirs">
+          {directions.map((d) => <li><FutureLink note={note}>{d.name}</FutureLink></li>)}
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__row site-footer__row--bottom">
+      <ul class="site-footer__contacts">
+        <li><a href={contacts.phoneMain.href}><span class="nums">{contacts.phoneMain.full}</span></a></li>
+        <li><a href={contacts.phoneAlt.href}><span class="nums">{contacts.phoneAlt.full}</span></a></li>
+        <li><a href={contacts.mailto}>{contacts.email}</a></li>
+        <li><a href={contacts.map} rel="noopener" target="_blank">{contacts.city}, {contacts.street}<span class="visually-hidden"> (Google Maps, нова вкладка)</span></a></li>
+      </ul>
+      <ul class="site-footer__meta">
+        {socials.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.name}<span class="visually-hidden"> (нова вкладка)</span></a></li>)}
+        <li><FutureLink note={note}>Політика конфіденційності</FutureLink></li>
+        <li class="site-footer__copy">© 2016–2026 Dental Star</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-inverse-bg); color: var(--color-inverse-text);
+    font-size: var(--fs-small);
+    padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + var(--s-5));
+  }
+  .site-footer__row { display: grid; gap: var(--s-5); padding-block: var(--s-6); border-top: 1px solid var(--color-rule-inverse); }
+  .site-footer__logo { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--color-inverse-text); justify-self: start; }
+  .site-footer__logo :global(svg) { width: 180px; height: auto; }
+  .site-footer__dirs { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
+  .site-footer__contacts, .site-footer__meta { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); align-items: center; }
+  .site-footer a { display: inline-flex; align-items: center; min-height: var(--tap); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; text-decoration-color: var(--color-inverse-muted); }
+  .site-footer a:hover { text-decoration-color: currentColor; }
+  .site-footer__copy { color: var(--color-inverse-muted); min-height: var(--tap); display: inline-flex; align-items: center; }
+
+  @media (min-width: 900px) {
+    .site-footer { padding-bottom: var(--s-5); }
+    .site-footer__row { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--s-7); }
+    .site-footer__dirs { justify-content: flex-end; }
+    .site-footer__row--bottom { grid-template-columns: minmax(0, 1fr) auto; }
+    .site-footer__meta { justify-content: flex-end; }
+  }
+</style>

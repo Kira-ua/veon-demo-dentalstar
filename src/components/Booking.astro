@@ -1,0 +1,107 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { contacts, socials } from "../data/clinic";
+---
+<Section id="zapys" rec="R-103,S-R015" class="zapys on-dark" label="Запис і контакти">
+  <div class="container zapys__grid">
+    <div class="zapys__main">
+      <h2 class="zapys__title">Запис одним дзвінком</h2>
+      <a class="zapys__number" href={contacts.phoneMain.href} aria-label={`Подзвонити ${contacts.phoneMain.full}`}>
+        <span class="nums">{contacts.phoneMain.label}</span>
+      </a>
+      <p class="zapys__alt">
+        Не додзвонились? Другий номер:
+        <a class="text-link zapys__alt-link" href={contacts.phoneAlt.href}><span class="nums">{contacts.phoneAlt.full}</span></a>
+      </p>
+      <p class="zapys__mail">
+        Не зручно говорити? Напишіть, як вас звати, номер телефону і що турбує:
+        <a class="text-link" href={contacts.mailto}><Icon name="mail" size={18} class="zapys__icon" />{contacts.email}</a>
+      </p>
+    </div>
+
+    <div class="zapys__side">
+      <div class="zapys__block">
+        <h3 class="zapys__label">Адреса</h3>
+        <p class="zapys__address">{contacts.city},<br />{contacts.street}</p>
+        <a class="btn btn--light zapys__route" href={contacts.map} rel="noopener" target="_blank">
+          <Icon name="pin" size={18} />
+          <span>Прокласти маршрут<span class="visually-hidden"> (Google Maps, нова вкладка)</span></span>
+        </a>
+      </div>
+      <div class="zapys__block">
+        <h3 class="zapys__label">Ми в соцмережах</h3>
+        <ul class="zapys__socials">
+          {socials.map((s) => (
+            <li>
+              <a class="zapys__social" href={s.href} rel="noopener" target="_blank">
+                <Icon name={s.id} size={20} />
+                <span>{s.name}{s.note && <span class="zapys__social-note">{s.note}</span>}</span>
+                <span class="visually-hidden"> (нова вкладка)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .zapys {
+    background: var(--color-inverse-bg); color: var(--color-inverse-text);
+    padding-block: var(--s-7) var(--s-7);
+  }
+  .zapys__grid { display: grid; gap: var(--s-7); grid-template-columns: minmax(0, 1fr); }
+  .zapys__title { font-size: var(--fs-h2); }
+
+  /* Signature: the huge orange number. Motion 4: underline grows on hover/focus. */
+  .zapys__number {
+    position: relative; display: inline-block; margin-top: var(--s-5);
+    font-family: var(--font-display); font-weight: var(--fw-display);
+    font-size: var(--fs-number); line-height: 1; letter-spacing: -0.02em;
+    color: var(--color-accent); text-decoration: none;
+    padding-bottom: var(--s-3);
+    transition: color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .zapys__number::after {
+    content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px;
+    background: currentColor; transform: scaleX(0.18); transform-origin: left;
+    transition: transform var(--dur-mid) var(--ease-out);
+  }
+  .zapys__number:hover::after, .zapys__number:focus-visible::after { transform: scaleX(1); }
+  .zapys__number:hover { color: var(--color-accent-hover); }
+  .zapys__number:active { transform: translateY(1px); }
+
+  .zapys__alt { margin-top: var(--s-5); font-size: var(--fs-lead); color: var(--color-inverse-muted); }
+  .zapys__alt-link { color: var(--color-inverse-text); }
+  .zapys__mail { margin-top: var(--s-5); color: var(--color-inverse-muted); max-width: 34em; }
+  .zapys__mail .text-link { color: var(--color-inverse-text); gap: var(--s-2); overflow-wrap: anywhere; }
+  .zapys__mail :global(.zapys__icon) { flex: none; }
+
+  .zapys__side { display: grid; gap: var(--s-6); align-content: start; }
+  .zapys__block { display: grid; gap: var(--s-3); justify-items: start; padding-top: var(--s-4); border-top: 1px solid var(--color-rule-inverse); }
+  .zapys__label { font-family: var(--font-body); font-size: var(--fs-small); font-weight: var(--fw-regular); color: var(--color-inverse-muted); letter-spacing: 0; }
+  .zapys__address { font-size: var(--fs-lead); line-height: 1.45; }
+  .btn--light { border: var(--border) solid var(--color-inverse-text); color: var(--color-inverse-text); background: transparent; }
+  @media (hover: hover) { .btn--light:hover { background: var(--color-inverse-text); color: var(--color-inverse-bg); } }
+  .zapys__socials { display: grid; gap: var(--s-1); width: 100%; }
+  .zapys__social {
+    display: flex; align-items: center; gap: var(--s-3); min-height: var(--tap);
+    text-decoration: none; color: var(--color-inverse-text);
+  }
+  .zapys__social > span:first-of-type { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+  .zapys__social:hover > span:first-of-type { text-decoration-thickness: 2px; }
+  .zapys__social-note { margin-left: var(--s-2); color: var(--color-inverse-muted); display: inline-block; text-decoration: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .zapys__number::after { transform: scaleX(1); }
+  }
+
+  @media (min-width: 900px) {
+    .zapys { padding-block: var(--s-8); }
+    .zapys__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+    .zapys__main { grid-column: 1 / span 7; }
+    .zapys__side { grid-column: 9 / span 4; }
+  }
+</style>

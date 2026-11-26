@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Doctors from "../components/Doctors.astro";
+import Services from "../components/Services.astro";
+import Approach from "../components/Approach.astro";
+import Works from "../components/Works.astro";
+import Booking from "../components/Booking.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import { contacts, socials, doctors } from "../data/clinic";
+
+// R-203: title and description of the homepage (design/concept.md, «SEO главной»).
+const title = "Стоматологія Dental Star в Івано-Франківську, вул. Молодіжна, 55";
+const description = "Сім лікарів, лікування під мікроскопом, імпланти Straumann з пожиттєвою гарантією виробника. Запис: +38 050 650 97 77.";
+
+// R-204: Dentist markup. No aggregateRating (third-party reviews), no URL of the current site.
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  name: "Dental Star",
+  description: "Стоматологія в Івано-Франківську: лікування зубів, діагностика, ендодонтія, ортодонтія, імплантація, протезування, хірургія, гігієна.",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Молодіжна, 55",
+    addressLocality: "Івано-Франківськ",
+    addressCountry: "UA",
+  },
+  telephone: ["+380506509777", "+380666509777"],
+  email: contacts.email,
+  foundingDate: "2016-03-21",
+  founder: { "@type": "Person", name: "Юрій Крук" },
+  employee: doctors.map((d) => ({ "@type": "Person", name: d.name, jobTitle: d.role })),
+  sameAs: socials.map((s) => s.href),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" data-rec="R-204" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Doctors />
+  <Services />
+  <Approach />
+  <Works />
+  <Booking />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>

@@ -1,0 +1,130 @@
+/* Hallmark · shape: people-first clinic page · genre: modern-minimal · theme: custom · job: book · idea: "Dental Star показуємо через людей: сім облич лікарів уже на першому екрані, біля кожної послуги той, хто її робить, а помаранчевий означає лише дзвінок" · vibe: "світло, обличчя, спокійна впевненість, прямий дзвінок"
+ * paper: #EEEAE6 · accent: #FF662B · display: Geologica · body: IBM Plex Sans · hero: великий H1 зліва, помаранчева кнопка дзвінка з номером, з-під згину піднімається ряд із семи портретів · nav: logo left, anchors, phone as outlined button (job book needs the number) · footer: dark continuation of zapys, logo and directions, then contacts · imagery: client photos · signature: сім облич лікарів у першому екрані та величезний помаранчевий номер на темному у фіналі
+ * axes: light/geometric-sans/warm · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery of works (mixed source sizes), framed every pair in one square taupe cell with contain so nothing is cropped or stretched */
+/* Hallmark · waive 59 · hero to likari gap is 40px at 1440 · signature of concept.md §8 «Первый экран»: the row of seven portraits rises straight out of the first screen, a section gap would push the faces below the fold */
+/* Client design tokens: only from design/concept.md (veon-concept: colors, fonts; §8 «Дизайн-система для FULL»). */
+
+@font-face {
+  font-family: "Geologica";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/geologica-cyrillic-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Geologica";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/geologica-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-cyrillic-400-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-cyrillic-600-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* colour roles */
+  --color-bg: #EEEAE6;            /* камінь, фон */
+  --color-surface: #D9CFC8;       /* тауп: смуга pidkhid, комірки фото */
+  --color-text: #1B1918;          /* майже чорний, колір форми лікарів */
+  --color-muted: #5E5651;
+  --color-accent: #FF662B;        /* лише дзвінок / запис */
+  --color-accent-hover: #FF7D4A;  /* крок кольору для hover дзвінка */
+  --color-on-accent: #1B1918;
+  --color-accent-ink: #1B1918;    /* текст на помаранчевому */
+  --color-focus: #B83D0E;         /* кільце фокусу на світлому */
+  --color-focus-inverse: #FF662B; /* кільце фокусу на темному */
+  --color-inverse-bg: #1B1918;
+  --color-inverse-text: #EEEAE6;
+  --color-inverse-muted: #B3AAA3;
+  --color-rule: #CFC6BF;
+  --color-rule-inverse: #3A3633;
+  --color-scrim: rgb(27 25 24 / 0.08);
+
+  /* type */
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --fw-display: 600;
+  --fw-regular: 400;
+  --fw-strong: 600;
+  --fs-h1: clamp(2.375rem, 1.5rem + 3.9vw, 5rem);
+  --fs-number: clamp(2.375rem, 1rem + 7vw, 6rem);
+  --fs-h2: clamp(1.875rem, 1.4rem + 1.75vw, 3rem);
+  --fs-claim: clamp(1.625rem, 1.1rem + 1.9vw, 2.5rem);
+  --fs-h3: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+  --fs-lead: clamp(1.125rem, 1.05rem + 0.28vw, 1.25rem);
+  --fs-body: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
+  --fs-small: 0.9375rem;
+  --lh-tight: 1.04;
+  --lh-head: 1.12;
+  --lh-body: 1.6;
+
+  /* spacing scale 4 · 8 · 12 · 16 · 24 · 40 · 64 · 96 · 144 */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2.5rem;
+  --s-7: 4rem;
+  --s-8: 6rem;
+  --s-9: 9rem;
+  --section-gap: clamp(4rem, 2.4rem + 6.5vw, 9rem);
+  --section-gap-sm: clamp(3rem, 2rem + 4vw, 6rem);
+
+  /* layout */
+  --container: 1360px;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --col-gap: clamp(1rem, 0.75rem + 1vw, 1.5rem);
+  --header-h: 64px;
+  --bar-h: 64px;
+  --tap: 44px;
+
+  /* shape */
+  --radius: 6px;
+  --radius-img: 4px;
+  --border: 1.5px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 120ms;
+  --dur-mid: 220ms;
+  --dur: 420ms;
+  --dur-hero: 500ms;
+}
+
+@media (min-width: 900px) {
+  :root { --header-h: 72px; }
+}

@@ -1,0 +1,84 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { doctors, contacts } from "../data/clinic";
+---
+<Section id="likari" rec="R-105,S-R014" class="likari" label="Лікарі">
+  <div class="container likari__wrap">
+    <div class="likari__head">
+      <h2 id="likari-title">Хто вас лікуватиме</h2>
+      <p class="likari__sub">Сім лікарів Dental Star. Оберіть свого і запишіться за телефоном.</p>
+      <FutureLink note="Розділ у розробці" class="likari__all">Усі лікарі та їхній досвід</FutureLink>
+    </div>
+    <ul class="likari__row" aria-labelledby="likari-title" data-rec="R-305">
+      {doctors.map((d, i) => (
+        <li class="doc" data-reveal style={`--reveal-delay:${i * 50}ms`}>
+          <div class="doc__photo">
+            <Picture
+              src={d.photo}
+              formats={["avif", "webp"]}
+              widths={[240, 360, 480, 600]}
+              sizes="(min-width: 900px) 180px, 42vw"
+              alt={`${d.name}, ${d.role.toLowerCase()}`}
+              loading={i < 4 ? "eager" : "lazy"}
+              fetchpriority={i === 0 ? "high" : "auto"}
+              decoding="async"
+            />
+          </div>
+          <h3 class="doc__name">{d.name}</h3>
+          <p class="doc__role">{d.role}</p>
+          <p class="doc__exp">{d.exp}</p>
+          <a class="text-link doc__call" href={contacts.phoneMain.href}>
+            Записатися<span class="visually-hidden">: лікар {d.name}, телефон {contacts.phoneMain.full}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .likari { padding-bottom: var(--section-gap); }
+  .likari__wrap { display: flex; flex-direction: column; gap: var(--s-6); }
+  .likari__row { order: 1; }
+  .likari__head { order: 2; display: grid; gap: var(--s-3); }
+  .likari__sub { color: var(--color-muted); font-size: var(--fs-lead); max-width: 30em; }
+  .likari__all { justify-self: start; font-weight: var(--fw-strong); }
+
+  /* 390: a snapping strip, about 2.2 portraits visible. */
+  .likari__row {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 42%;
+    gap: var(--col-gap);
+    position: relative; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 0;
+    padding-bottom: var(--s-3);
+    scrollbar-width: thin;
+  }
+  .doc { position: relative; scroll-snap-align: start; display: flex; flex-direction: column; min-width: 0; }
+  .doc__photo {
+    aspect-ratio: 3 / 4; overflow: hidden;
+    background: var(--color-surface); border-radius: var(--radius-img);
+  }
+  .doc__photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .doc__name { margin-top: var(--s-3); font-family: var(--font-body); font-weight: var(--fw-strong); font-size: 1.0625rem; line-height: 1.3; letter-spacing: 0; }
+  .doc__role { margin-top: var(--s-1); font-size: var(--fs-small); line-height: 1.45; color: var(--color-text); }
+  .doc__exp { font-size: var(--fs-small); color: var(--color-muted); }
+  .doc__call { margin-top: auto; font-size: var(--fs-small); }
+
+  @media (min-width: 640px) { .likari__row { grid-auto-columns: 30%; } }
+  @media (min-width: 900px) {
+    .likari__row {
+      grid-auto-flow: row; grid-template-columns: repeat(7, minmax(0, 1fr));
+      overflow: visible; padding-bottom: 0;
+    }
+    .likari__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: end; }
+    .likari__head h2 { grid-column: 1 / span 6; text-wrap: balance; }
+    .likari__sub { grid-column: 7 / span 4; }
+    .likari__all { grid-column: 11 / span 2; justify-self: end; }
+  }
+
+  /* Motion 2: the row of faces rises once. 390: opacity only. */
+  .likari__row { --reveal-shift: 0px; }
+  @media (min-width: 900px) { .likari__row { --reveal-shift: 12px; } }
+</style>

@@ -1,0 +1,128 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { works, contacts } from "../data/clinic";
+---
+<Section id="roboty" rec="R-107,S-R015" class="roboty" label="Роботи до і після">
+  <div class="container">
+    <div class="roboty__head">
+      <h2>До і після лікування в нас</h2>
+      <div class="roboty__tabs" role="tablist" aria-label="Категорії робіт" data-tabs>
+        {works.map((g, i) => (
+          <button class="roboty__tab" type="button" role="tab" id={`tab-${g.id}`} aria-controls={`works-${g.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
+            {g.name}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    {works.map((g, gi) => (
+      <div class:list={["works", { "is-active": gi === 0 }]} id={`works-${g.id}`} role="tabpanel" aria-labelledby={`tab-${g.id}`} data-works>
+        <div class="works__stage" data-rec="R-305">
+          {g.photos.map((p, pi) => (
+            <figure class:list={["works__shot", { "is-active": pi === 0 }]} data-shot={pi}>
+              <Picture
+                src={p}
+                formats={["avif", "webp"]}
+                widths={[400, 600, 800].filter((w) => w <= p.width)}
+                sizes="(min-width: 900px) 52vw, 100vw"
+                alt={`${g.name}: фото до і після лікування, робота ${pi + 1} з ${g.photos.length}`}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          ))}
+        </div>
+        <div class="works__side">
+          <h3 class="works__title">{g.name}</h3>
+          <p class="works__caption">Фото до і після лікування в Dental Star.</p>
+          {g.photos.length > 1 && (
+            <ul class="works__thumbs" aria-label="Інші роботи категорії">
+              {g.photos.map((p, pi) => (
+                <li>
+                  <button class="works__thumb" type="button" data-pick={pi} aria-pressed={pi === 0 ? "true" : "false"} aria-label={`Показати роботу ${pi + 1} з ${g.photos.length}`}>
+                    <Picture src={p} formats={["avif", "webp"]} widths={[96, 192]} sizes="96px" alt="" loading="lazy" decoding="async" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div class="works__actions">
+            <a class="btn btn--call" href={contacts.phoneMain.href}>
+              <Icon name="phone" size={18} />
+              <span>Записатися на консультацію</span>
+            </a>
+            <FutureLink note="Розділ у розробці" class="works__all">Усі роботи</FutureLink>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</Section>
+
+<style>
+  .roboty { padding-bottom: var(--section-gap); }
+  .roboty__head { display: grid; gap: var(--s-5); margin-bottom: var(--s-6); }
+
+  .roboty__tabs { display: none; }
+  :global(.js) .roboty__tabs {
+    display: flex; gap: var(--s-2); overflow-x: auto; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); padding-block: var(--s-1);
+  }
+  .roboty__tab {
+    flex: none; min-height: var(--tap); padding: 0 var(--s-4);
+    border: 1px solid var(--color-rule); border-radius: var(--radius); background: transparent;
+    font-size: var(--fs-small); cursor: pointer; white-space: nowrap;
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  }
+  .roboty__tab[aria-selected="true"] { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+  @media (hover: hover) { .roboty__tab:hover { border-color: var(--color-text); } }
+
+  .works { display: grid; gap: var(--s-5); grid-template-columns: minmax(0, 1fr); }
+  .works + .works { margin-top: var(--s-7); }
+  :global(.js) .works:not(.is-active) { display: none; }
+  :global(.js) .works + .works { margin-top: 0; }
+
+  .works__stage { display: grid; gap: var(--s-4); }
+  .works__shot {
+    aspect-ratio: 1 / 1; overflow: hidden;
+    background: var(--color-surface); border-radius: var(--radius-img);
+  }
+  .works__shot :global(img) { width: 100%; height: 100%; object-fit: contain; }
+  :global(.js) .works__shot:not(.is-active) { display: none; }
+
+  .works__side { display: grid; gap: var(--s-4); align-content: start; }
+  .works__caption { color: var(--color-muted); }
+  .works__thumbs { display: none; }
+  :global(.js) .works__thumbs { display: flex; gap: var(--s-3); }
+  .works__thumb {
+    display: block; width: 80px; height: 80px; padding: 0; overflow: hidden; cursor: pointer;
+    border: 2px solid transparent; border-radius: var(--radius-img); background: var(--color-surface);
+    transition: border-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+    opacity: 0.7;
+  }
+  .works__thumb :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .works__thumb[aria-pressed="true"] { border-color: var(--color-text); opacity: 1; }
+  @media (hover: hover) { .works__thumb:hover { opacity: 1; } }
+  .works__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-top: var(--s-2); }
+  .works__actions .btn { flex: 1 1 100%; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .works.is-active, :global(.js) .works__shot.is-active { animation: works-in 260ms var(--ease-out) both; }
+  }
+  @keyframes works-in { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (min-width: 640px) { .works__actions .btn { flex: 0 0 auto; } }
+  @media (min-width: 900px) {
+    .roboty__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: end; }
+    .roboty__head h2 { grid-column: 1 / span 8; text-wrap: balance; }
+    :global(.js) .roboty__tabs { grid-column: 1 / -1; margin: var(--s-2) 0 0; padding: 0; overflow: visible; flex-wrap: wrap; }
+    .works { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+    .works__stage { grid-column: 1 / span 7; }
+    .works__shot { aspect-ratio: 4 / 3; }
+    .works__side { grid-column: 9 / span 4; align-self: end; gap: var(--s-5); }
+    .works__thumb { width: 96px; height: 96px; }
+  }
+</style>
